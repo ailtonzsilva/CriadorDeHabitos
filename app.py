@@ -1,15 +1,52 @@
 # app.py
 import tkinter as tk
 from tkinter import simpledialog, ttk, messagebox
+import shutil
+import subprocess
+import sys
+import os
 
-# Beep cross-platform
+# Beep cross-platform (Windows winsound, then sox/paplay/aplay, then Tk bell / terminal BEL)
 try:
     import winsound
     def beep():
-        winsound.Beep(1000, 500)
+        try:
+            winsound.Beep(1000, 500)
+        except Exception:
+            try:
+                print("\a", end="", flush=True)
+            except Exception:
+                pass
 except Exception:
+    def _run_cmd(cmd):
+        try:
+            subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+            return True
+        except Exception:
+            return False
+
     def beep():
-        pass
+        # 1) sox 'play' synth tone
+        if shutil.which("play"):
+            _run_cmd(["play", "-q", "-n", "synth", "0.15", "sine", "1000"])
+            return
+        # 2) paplay with freedesktop sound
+        if shutil.which("paplay"):
+            cand = "/usr/share/sounds/freedesktop/stereo/complete.oga"
+            if os.path.exists(cand):
+                _run_cmd(["paplay", cand])
+                return
+        # 3) aplay with common wav
+        if shutil.which("aplay"):
+            cand_wav = "/usr/share/sounds/alsa/Front_Center.wav"
+            if os.path.exists(cand_wav):
+                _run_cmd(["aplay", cand_wav])
+                return
+        # 4) fallback to terminal bell
+        try:
+            print("\a", end="", flush=True)
+        except Exception:
+            pass
 
 from engine import PomodoroEngine, PomodoroConfig
 from habits import HabitManager
@@ -122,6 +159,10 @@ class PomodoroApp:
         self.engine.stop()
 
     def on_beep(self):
+        try:
+            self.root.bell()
+        except Exception:
+            pass
         beep()
 
     # ---------- Ações de UI ----------
