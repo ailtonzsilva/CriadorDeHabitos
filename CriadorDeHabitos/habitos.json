@@ -1,0 +1,17 @@
+{
+    "Leitura": {
+        "foco": 1,
+        "descanso": 1,
+        "ciclos": 3
+    },
+    "Séries em 15 minutos": {
+        "foco": 15,
+        "descanso": 5,
+        "ciclos": 2
+    },
+    "Inglês em 10 minutos com pausa de 3 minutos": {
+        "foco": 10,
+        "descanso": 3,
+        "ciclos": 4
+    }
+}
