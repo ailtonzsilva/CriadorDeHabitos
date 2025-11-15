@@ -2,6 +2,9 @@
 
 Aplicativo desktop em Python/Tkinter para gerenciar hábitos com timer Pomodoro.
 
+![alt text](image.png)
+
+
 ## Visão Geral
 - Interface gráfica: [`app.PomodoroApp`](CriadorDeHabitos/app.py) ([CriadorDeHabitos/app.py](CriadorDeHabitos/app.py)).
 - Motor do timer (agnóstico de UI): [`engine.PomodoroEngine`](CriadorDeHabitos/engine.py) e configuração [`engine.PomodoroConfig`](CriadorDeHabitos/engine.py) ([CriadorDeHabitos/engine.py](CriadorDeHabitos/engine.py)).
